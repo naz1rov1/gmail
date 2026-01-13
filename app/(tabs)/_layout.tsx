@@ -1,35 +1,16 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import { MaterialIcons } from "@expo/vector-icons";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+function Tabloyout(){
+    return (
+    <Tabs   screenOptions={{
         headerShown: false,
-        tabBarButton: HapticTab,
+        tabBarShowLabel: false 
       }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
-}
+        <Tabs.Screen name="gmail" options={{title:"Gmail" , tabBarIcon:({color}) => <MaterialIcons name="email" size={30} color={color}/> }}/>
+        <Tabs.Screen name="meet" options={{title:"Meet" ,  tabBarIcon:({color}) => <MaterialIcons name="video-call" size={30} color={color}/>}}/>
+        <Tabs.Screen name="index"options={{ href: null, }}/>
+ </Tabs>
+    )
+};
+export default Tabloyout;   
